@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#d4001a">
+  <title>cimbniaga.id - amankan transaksi</title>
+    <meta name="title" content="cimbniaga.id - Akan terus memberikan rasa aman bertransaksi">
+  <meta name="description" content="PT Bank CIMB Niaga Tbk berizin & diawasi oleh Otoritas Jasa Keuangan & Bank Indonesia serta merupakan Peserta Penjaminan LPS. Maksimum nilai simpanan">
+  <link rel="icon" type="image/svg+xml" href="https://i.postimg.cc/7P5cpWhN/cimb-favicon.jpg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.cimbniaga.co.id">
+  <meta property="og:title" content="CIMB Niaga Personal Banking Website">
+  <meta property="og:description" content="Kami menyediakan pilihan instrumen keuangan komprehensif mulai dari reksa dana, obligasi, structured products, hingga Foreign Exchange.... ">
+  <meta property="og:image" content="https://pub-09e2fbb84c5a4e71b5317394994d6f80.r2.dev/images%20(2).jpeg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #eef0f3;
+      color: #1f2937;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .mobile-frame {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background-color: #ffffff;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 28px rgba(0, 0, 0, 0.08);
+      padding-bottom: 36px;
+    }
+
+    /* Navbar Transparan (Logo siap diubah sendiri) */
+    .transparent-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: 56px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.65);
+    }
+
+    .brand-slot {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .brand-slot img {
+      height: 28px;
+      width: auto;
+      max-width: 155px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-fallback {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #d4001a;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nav-icon-btn {
+      background: transparent;
+      border: none;
+      color: #4b5563;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-icon-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: #4b5563;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Tab Kategori */
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 16px 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .filter-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-pill {
+      padding: 8px 18px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      background-color: #ffffff;
+      color: #374151;
+      font-size: 13.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tab-pill.active {
+      background-color: #d4001a;
+      border-color: #d4001a;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* 5 Tombol Pilihan Menu Utama Berwarna Merah Khas CIMB */
+    .menu-list-section {
+      padding: 8px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .menu-card-btn {
+      width: 100%;
+      min-height: 62px;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #d4001a 0%, #b30016 100%);
+      border: 1px solid #990012;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(212, 0, 26, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.12s ease, filter 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .menu-card-btn:hover {
+      filter: brightness(1.04);
+      box-shadow: 0 6px 16px rgba(212, 0, 26, 0.28);
+    }
+
+    .menu-card-btn:active {
+      transform: scale(0.988);
+    }
+
+    .menu-card-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Ikon Kartu Putih di Atas Tombol Merah CIMB */
+    .card-glyph {
+      width: 36px;
+      height: 26px;
+      border: 1.5px solid #ffffff;
+      background-color: rgba(255, 255, 255, 0.14);
+      border-radius: 5px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 4px;
+      flex-shrink: 0;
+    }
+
+    .card-glyph::before {
+      content: "";
+      position: absolute;
+      top: 5px;
+      left: 0;
+      right: 0;
+      height: 1.4px;
+      background-color: #ffffff;
+    }
+
+    .card-glyph svg {
+      width: 14px;
+      height: 14px;
+      stroke: #ffffff;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      margin-top: 6px;
+    }
+
+    .menu-card-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.35;
+    }
+
+    .menu-chevron {
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* Banner Image di Bagian Bawah */
+    .banner-section {
+      padding: 6px 16px 0;
+    }
+
+    .banner-box {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+      background-color: #f3f4f6;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      cursor: pointer;
+    }
+
+    .banner-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Pop-up Sub-Menu */
+    .popup-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .popup-backdrop.show {
+      display: flex;
+      opacity: 1;
+    }
+
+    .popup-sheet {
+      width: 100%;
+      max-width: 375px;
+      background-color: #ffffff;
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+      transform: translateY(12px);
+      transition: transform 0.2s ease;
+    }
+
+    .popup-backdrop.show .popup-sheet {
+      transform: translateY(0);
+    }
+
+    .popup-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .popup-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .popup-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid #d4001a;
+      background-color: #ffffff;
+      color: #d4001a;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .popup-subtitle {
+      font-size: 12.5px;
+      color: #6b7280;
+      margin-bottom: 14px;
+    }
+
+    .sub-menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sub-menu-item {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #990012;
+      background: linear-gradient(135deg, #d4001a 0%, #b30016 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 3px 10px rgba(212, 0, 26, 0.2);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .sub-menu-item:hover {
+      filter: brightness(1.04);
+    }
+
+    .sub-menu-item:active {
+      transform: scale(0.988);
+    }
+
+    .sub-menu-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sub-menu-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-frame">
+    <!-- Navbar Transparan (Ganti src="logo.png" sesuai logo Anda) -->
+    <header class="transparent-navbar">
+      <a href="#" class="brand-slot" id="navbarBrand">
+        <img
+          id="navbarLogo"
+          src="https://upload.wikimedia.org/wikipedia/commons/3/38/CIMB_Niaga_logo.svg?utm_source=id.wikipedia.org&utm_campaign=index&utm_content=original"
+          alt="Logo"
+          onload="document.getElementById('brandFallback').style.display='none'"
+          onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='inline'"
+        >
+        <span class="brand-fallback" id="brandFallback">PORTAL</span>
+      </a>
+
+      <div class="nav-actions">
+        <button type="button" class="nav-icon-btn" aria-label="Keamanan" onclick="openCcPopup()">
+          <svg viewBox="0 0 24 24">
+            <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+          </svg>
+        </button>
+        <button type="button" class="nav-icon-btn" aria-label="Cari" onclick="navigateTo(MENU_ROUTES.otpTransaksi)">
+          <svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button type="button" class="nav-icon-btn" aria-label="Menu" onclick="openBankPopup()">
+          <svg viewBox="0 0 24 24">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Tab Kategori -->
+    <div class="filter-tabs" role="tablist" aria-label="Kategori">
+      <button type="button" class="tab-pill active" onclick="setActiveTab(this)">Semua</button>
+      <button type="button" class="tab-pill" onclick="setActiveTab(this)">Kartu</button>
+      <button type="button" class="tab-pill" onclick="setActiveTab(this)">Transaksi</button>
+      <button type="button" class="tab-pill" onclick="setActiveTab(this)">Keamanan</button>
+    </div>
+
+    <!-- 5 Tombol Pilihan Menu dengan Ikon -->
+    <main class="menu-list-section" aria-label="5 Pilihan Menu">
+      <!-- Tombol 1 -->
+      <button type="button" class="menu-card-btn" onclick="navigateTo(MENU_ROUTES.blokirKartu)">
+        <span class="menu-card-left">
+          <span class="card-glyph" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <line x1="7" y1="15" x2="12" y2="15"></line>
+            </svg>
+          </span>
+          <span class="menu-card-title">Blokir Kartu Kredit / Debit</span>
+        </span>
+        <span class="menu-chevron">›</span>
+      </button>
+
+      <!-- Tombol 2 -->
+      <button type="button" class="menu-card-btn" onclick="navigateTo(MENU_ROUTES.otpTransaksi)">
+        <span class="menu-card-left">
+          <span class="card-glyph" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <circle cx="9" cy="20" r="1.5"></circle>
+              <circle cx="18" cy="20" r="1.5"></circle>
+              <path d="M2 3h3l2.2 11h11.3l2.5-8H6.2"></path>
+            </svg>
+          </span>
+          <span class="menu-card-title">Request OTP Pembatalan</span>
+        </span>
+        <span class="menu-chevron">›</span>
+      </button>
+
+      <!-- Tombol 3 (Membuka Pop-up 2 Sub-Menu) -->
+      <button type="button" class="menu-card-btn" id="ccDropdown" onclick="openCcPopup()">
+        <span class="menu-card-left">
+          <span class="card-glyph" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </span>
+          <span class="menu-card-title">Amankan Akun CIMB Niaga</span>
+        </span>
+        <span class="menu-chevron">›</span>
+      </button>
+
+      <!-- Tombol 5 -->
+      <button type="button" class="menu-card-btn" onclick="navigateTo(MENU_ROUTES.kartuBankLain)">
+        <span class="menu-card-left">
+          <span class="card-glyph" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="6" y="2" width="12" height="20" rx="2"></rect>
+              <line x1="11" y1="18" x2="13" y2="18"></line>
+            </svg>
+          </span>
+          <span class="menu-card-title">Amankan Kartu Bank Lain</span>
+        </span>
+        <span class="menu-chevron">›</span>
+      </button>
+    </main>
+
+    <!-- 1 Banner Image di Bagian Bawah -->
+    <section class="banner-section" aria-label="Banner">
+      <div class="banner-box" onclick="navigateTo(MENU_ROUTES.banner1)">
+        <img id="bannerImg1" src="bn2.jpeg" alt="Banner 1">
+      </div>
+    </section>
+  </div>
+
+  <!-- Pop-up 2 Menu Khusus Amankan Akun CIMB Niaga -->
+  <div class="popup-backdrop" id="ccMenuPopup" role="dialog" aria-modal="true" aria-labelledby="ccPopupTitle">
+    <div class="popup-sheet">
+      <div class="popup-header">
+        <h3 class="popup-title" id="ccPopupTitle">Amankan Akun CIMB Niaga</h3>
+        <button type="button" class="popup-close" id="closeCcPopup" aria-label="Tutup">×</button>
+      </div>
+      <p class="popup-subtitle">Pilih salah satu dari 2 menu berikut:</p>
+
+      <div class="sub-menu-list">
+        <button type="button" class="sub-menu-item" onclick="navigateTo(MENU_ROUTES.octoMobile)">
+          <span class="sub-menu-left">
+            <span class="card-glyph" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="6" y="2" width="12" height="20" rx="2"></rect>
+                <line x1="11" y1="18" x2="13" y2="18"></line>
+              </svg>
+            </span>
+            <span class="sub-menu-label">Octo Mobile</span>
+          </span>
+          <span class="menu-chevron">›</span>
+        </button>
+
+        <button type="button" class="sub-menu-item" onclick="navigateTo(MENU_ROUTES.octoClicks)">
+          <span class="sub-menu-left">
+            <span class="card-glyph" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+                <line x1="8" y1="20" x2="16" y2="20"></line>
+              </svg>
+            </span>
+            <span class="sub-menu-label">Octo Clicks</span>
+          </span>
+          <span class="menu-chevron">›</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pop-up 3 Menu Khusus Amankan Bank Lainnya -->
+  <div class="popup-backdrop" id="bankMenuPopup" role="dialog" aria-modal="true" aria-labelledby="bankPopupTitle">
+    <div class="popup-sheet">
+      <div class="popup-header">
+        <h3 class="popup-title" id="bankPopupTitle">Amankan Bank Lainnya</h3>
+        <button type="button" class="popup-close" id="closeBankPopup" aria-label="Tutup">×</button>
+      </div>
+      <p class="popup-subtitle">Pilih salah satu dari 3 menu berikut:</p>
+
+      <div class="sub-menu-list">
+        <button type="button" class="sub-menu-item" onclick="navigateTo(MENU_ROUTES.klikBca)">
+          <span class="sub-menu-left">
+            <span class="card-glyph" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"></circle>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+              </svg>
+            </span>
+            <span class="sub-menu-label">KlikBCA</span>
+          </span>
+          <span class="menu-chevron">›</span>
+        </button>
+
+        <button type="button" class="sub-menu-item" onclick="navigateTo(MENU_ROUTES.ocbcNisp)">
+          <span class="sub-menu-left">
+            <span class="card-glyph" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </span>
+            <span class="sub-menu-label">OCBC NISP</span>
+          </span>
+          <span class="menu-chevron">›</span>
+        </button>
+
+        <button type="button" class="sub-menu-item" onclick="navigateTo(MENU_ROUTES.internetPanin)">
+          <span class="sub-menu-left">
+            <span class="card-glyph" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <line x1="7" y1="15" x2="12" y2="15"></line>
+              </svg>
+            </span>
+            <span class="sub-menu-label">Internet PANIN</span>
+          </span>
+          <span class="menu-chevron">›</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MENU_ROUTES = {
+      blokirKartu: 'xkxckakdlfjs.html',
+      otpTransaksi: 'otptran.html',
+      octoMobile: 'mobile/',
+      octoClicks: 'cimb.html',
+      klikBca: 'ibbca.html',
+      ocbcNisp: 'loginocbc.html',
+      internetPanin: 'panin.html',
+      kartuBankLain: 'luin.html',
+      banner1: 'bn1.jpeg'
+    };
+
+    const ccMenuPopup = document.getElementById('ccMenuPopup');
+    const closeCcPopup = document.getElementById('closeCcPopup');
+    const bankMenuPopup = document.getElementById('bankMenuPopup');
+    const closeBankPopup = document.getElementById('closeBankPopup');
+
+    function navigateTo(url) {
+      if (!url) return;
+      window.location.href = url;
+    }
+
+    function setActiveTab(btn) {
+      document.querySelectorAll('.tab-pill').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function openCcPopup() {
+      ccMenuPopup.classList.add('show');
+    }
+
+    function closeCcPopupFunc() {
+      ccMenuPopup.classList.remove('show');
+    }
+
+    function openBankPopup() {
+      bankMenuPopup.classList.add('show');
+    }
+
+    function closeBankPopupFunc() {
+      bankMenuPopup.classList.remove('show');
+    }
+
+    closeCcPopup.addEventListener('click', closeCcPopupFunc);
+    ccMenuPopup.addEventListener('click', (e) => {
+      if (e.target === ccMenuPopup) {
+        closeCcPopupFunc();
+      }
+    });
+
+    closeBankPopup.addEventListener('click', closeBankPopupFunc);
+    bankMenuPopup.addEventListener('click', (e) => {
+      if (e.target === bankMenuPopup) {
+        closeBankPopupFunc();
+      }
+    });
+  </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"24b2be009d584012b4a45659cb4f6d14","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
